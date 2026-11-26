@@ -1,50 +1,49 @@
-// Single source of truth for the default theme
+// Default theme. The inline <script> in each page's <head> applies the saved
+// theme before first paint and uses the same default — keep the two in sync.
 const DEFAULT_THEME = 'dark';
 
-// Apply theme + saved a11y prefs early (before first paint)
-(function earlyApply() {
+function readTheme() {
   try {
-    const t = localStorage.getItem('theme') || DEFAULT_THEME;
-    document.documentElement.dataset.theme = t;
+    return localStorage.getItem('theme') || DEFAULT_THEME;
+  } catch {
+    return DEFAULT_THEME;
+  }
+}
 
-    const raw = localStorage.getItem('a11y-settings-v1');
-    if (raw) {
-      const s = JSON.parse(raw);
-      const b = document.body;
-      b.dataset.cvd = s.cvd || 'none';
-      b.dataset.blur = s.blur ? 'on' : 'off';
-      b.dataset.largerText = s.largerText ? 'on' : 'off';
-      b.dataset.highContrast = s.highContrast ? 'on' : 'off';
-      b.dataset.reducedMotion = s.reducedMotion ? 'on' : 'off';
-      b.dataset.dyslexiaFont = s.dyslexiaFont ? 'on' : 'off';
-    }
-  } catch {}
-})();
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
 
-// After partials render, wire up navbar + theme toggle
-window.initShared = function initShared() {
+  // The button names the action it performs; the icon swap is pure CSS
   const toggle = document.getElementById('theme-toggle');
-  const icon = toggle ? toggle.querySelector('i') : null;
+  if (toggle) {
+    const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+  }
+}
 
-  if (toggle && icon) {
-    const current = localStorage.getItem('theme') || DEFAULT_THEME;
-    document.documentElement.dataset.theme = current;
-    icon.className = current === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+applyTheme(readTheme());
 
+// After partials render, wire up the theme toggle and mark the current page
+window.initShared = function initShared() {
+  applyTheme(readTheme());
+
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
     toggle.onclick = () => {
-      const isDark = document.documentElement.dataset.theme === 'dark';
-      const next = isDark ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      icon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-      localStorage.setItem('theme', next);
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
     };
   }
 
-  // Highlight current nav item
-  const links = document.querySelectorAll('.navbar a[href]');
-  const here = location.pathname;
-  links.forEach(a => {
-    const path = new URL(a.href).pathname;
-    a.classList.toggle('active', here === path);
+  // Section links (/#work etc.) are never "the current page"
+  document.querySelectorAll('.navbar a[href]').forEach((a) => {
+    const url = new URL(a.href);
+    if (!url.hash && url.pathname === location.pathname) {
+      a.setAttribute('aria-current', 'page');
+    }
   });
 };

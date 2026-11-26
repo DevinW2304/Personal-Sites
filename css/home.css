@@ -18,6 +18,12 @@ main > section + section {
   border-top: 1px solid var(--border-strong);
 }
 
+/* Nav jumps land the section edge just below the sticky header */
+main > section[id] { scroll-margin-top: 4rem; }
+@media (max-width: 860px) {
+  main > section[id] { scroll-margin-top: 5rem; }
+}
+
 .section-title {
   font-size: 1rem;
   font-family: 'Archivo', system-ui, sans-serif;
@@ -67,6 +73,37 @@ main > section + section {
 }
 
 .hero-status { color: var(--muted); }
+
+/* Primary actions, set off by a hairline so they read as a row of choices */
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 2rem;
+  max-width: 62rem;
+  margin: 2.5rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Matches the specificity of the base `section a:not(...)` rule so the weight applies */
+section .hero-cta a:not(.button) {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.hero-cta a::after {
+  display: inline-block;
+  margin-left: 0.35em;
+  transition: transform 0.2s ease;
+}
+
+/* Arrows are decorative here: empty alt text after the slash */
+.hero-cta-email::after { content: '\2197'; content: '\2197' / ''; }
+.hero-cta-email:hover::after { transform: translate(0.12em, -0.12em); }
+.hero-cta-download::after,
+.hero-cta-jump::after { content: '\2193'; content: '\2193' / ''; }
+.hero-cta-download:hover::after,
+.hero-cta-jump:hover::after { transform: translateY(0.15em); }
 
 /* ── WORK ─────────────────────────────────────────────────── */
 .work-list {
@@ -201,6 +238,7 @@ main > section + section {
 
 .resume-preview {
   display: block;
+  box-sizing: border-box; /* padding + border stay inside 100% on phones */
   justify-self: end;
   max-width: 340px;
   width: 100%;
@@ -341,18 +379,51 @@ main > section + section {
   font-size: 0.7rem;
 }
 
-.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker:hover .ticker-track,
+.ticker-toggle[aria-pressed="true"] + .ticker-track { animation-play-state: paused; }
 
 @keyframes ticker-scroll {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
 
+/* Pause/play control: hover-to-pause alone doesn't help keyboard or
+   touch users (WCAG 2.2.2) */
+.ticker { position: relative; }
+
+.ticker-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1; /* above the animated track's stacking context */
+  width: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  background: var(--bg-warm);
+  color: var(--heading);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.ticker-toggle:hover { color: var(--accent); }
+.ticker-toggle:focus-visible { outline-offset: -5px; } /* .ticker clips outside */
+
+.ticker-toggle .icon { width: 14px; height: 14px; }
+.ticker-toggle .icon-play,
+.ticker-toggle[aria-pressed="true"] .icon-pause { display: none; }
+.ticker-toggle[aria-pressed="true"] .icon-play { display: block; }
+
+/* Nothing moves under reduced motion, so the control isn't needed */
 @media (prefers-reduced-motion: reduce) {
   .ticker-track { animation: none; }
+  .ticker-toggle { display: none; }
 }
-.a11y-reduced-motion .ticker-track,
-[data-reduced-motion="on"] .ticker-track { animation: none; }
+.a11y-reduced-motion .ticker-track { animation: none; }
+.a11y-reduced-motion .ticker-toggle { display: none; }
 
 /* ── WORK ROW HOVER ───────────────────────────────────────── */
 .work-row {
@@ -381,6 +452,31 @@ main > section + section {
 }
 
 .work-links a:hover::after { transform: translateX(0.25em); }
+
+/* Whole row is clickable: the primary link's ::before stretches over the
+   row; secondary links (Source) sit above it so they stay clickable. */
+.work-row { position: relative; }
+
+.work-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* above .work-media img, whose filter would otherwise paint over it */
+}
+
+.work-links a:not(.work-primary) {
+  position: relative;
+  z-index: 2;
+}
+
+.work-row:hover .work-primary { text-decoration-color: var(--accent); }
+
+/* Focus ring wraps the row, matching the click area */
+.work-primary:focus-visible { outline: none; }
+.work-primary:focus-visible::before {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
 
 .work-media img {
   filter: grayscale(0.35) contrast(1.02);

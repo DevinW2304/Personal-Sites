@@ -11,6 +11,30 @@
   <meta property="og:title" content="Gift Guide — Case Study | Devin Washington" />
   <meta property="og:description" content="An Android app for narrowing down gift ideas through a short guided flow. Kotlin and Jetpack Compose." />
   <meta property="og:url" content="https://devinwashington.xyz/projects/giftguide.html" />
+  <meta property="og:image" content="https://devinwashington.xyz/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Devin Washington — developer and designer. Front-end, Android, and UX work with a focus on accessibility." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>
+    // Apply saved theme + accessibility settings before first paint.
+    // Default theme 'dark' must match DEFAULT_THEME in js/prefs.js.
+    (function () {
+      var d = document.documentElement, s = null;
+      try {
+        d.dataset.theme = localStorage.getItem('theme') || 'dark';
+        s = JSON.parse(localStorage.getItem('a11y-settings-v1') || 'null');
+      } catch (e) { d.dataset.theme = 'dark'; }
+      if (!s) return;
+      d.dataset.cvd = s.cvd || 'none';
+      d.dataset.blur = s.blur ? 'on' : 'off';
+      d.classList.toggle('a11y-larger-text', !!s.largerText);
+      d.classList.toggle('a11y-high-contrast', !!s.highContrast);
+      d.classList.toggle('a11y-reduced-motion', !!s.reducedMotion);
+      d.classList.toggle('a11y-dyslexia-font', !!s.dyslexiaFont);
+    })();
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png" />
@@ -20,8 +44,9 @@
   <link rel="stylesheet" href="../css/case-study.css" />
   <link rel="stylesheet" href="../css/a11y.css" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Archivo:wght@400;500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js" crossorigin="anonymous"></script>
 
   <script defer src="../js/prefs.js"></script>
   <script defer src="../js/includes.js"></script>

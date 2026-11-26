@@ -18,7 +18,11 @@
   />
   <meta property="og:url" content="https://devinwashington.xyz/" />
   <meta property="og:site_name" content="Devin Washington" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://devinwashington.xyz/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Devin Washington — developer and designer. Front-end, Android, and UX work with a focus on accessibility." />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <script type="application/ld+json">
   {
@@ -51,6 +55,25 @@
   }
   </script>
 
+  <script>
+    // Apply saved theme + accessibility settings before first paint.
+    // Default theme 'dark' must match DEFAULT_THEME in js/prefs.js.
+    (function () {
+      var d = document.documentElement, s = null;
+      try {
+        d.dataset.theme = localStorage.getItem('theme') || 'dark';
+        s = JSON.parse(localStorage.getItem('a11y-settings-v1') || 'null');
+      } catch (e) { d.dataset.theme = 'dark'; }
+      if (!s) return;
+      d.dataset.cvd = s.cvd || 'none';
+      d.dataset.blur = s.blur ? 'on' : 'off';
+      d.classList.toggle('a11y-larger-text', !!s.largerText);
+      d.classList.toggle('a11y-high-contrast', !!s.highContrast);
+      d.classList.toggle('a11y-reduced-motion', !!s.reducedMotion);
+      d.classList.toggle('a11y-dyslexia-font', !!s.dyslexiaFont);
+    })();
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
@@ -58,14 +81,12 @@
   <link rel="stylesheet" href="css/home.css" />
   <link rel="stylesheet" href="css/a11y.css" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Archivo:wght@400;500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     rel="stylesheet"
   />
-  <script
-    src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"
-    crossorigin="anonymous"
-  ></script>
 
   <script defer src="js/prefs.js"></script>
   <script defer src="js/includes.js"></script>
@@ -96,15 +117,22 @@
         <p class="hero-status">
           Currently looking for full-time work in front-end, UX, or full-stack roles.
           I also take on freelance projects.
-          <a href="mailto:devin.washington.eto@gmail.com">Email me</a> or read my
-          <a href="#resume">resume</a>.
         </p>
       </div>
+      <p class="hero-cta">
+        <a class="hero-cta-email" href="mailto:devin.washington.eto@gmail.com">Email me</a>
+        <a class="hero-cta-download" href="assets/Devin_Washington_Resume.pdf" download="Devin_Washington_Resume.pdf">Download resume (PDF)</a>
+        <a class="hero-cta-jump" href="#work">See selected work</a>
+      </p>
     </section>
 
-    <!-- TICKER -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
+    <!-- TICKER (decorative; repeats the intro, so hidden from screen readers) -->
+    <div class="ticker">
+      <button class="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause scrolling banner">
+        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5v14M15.5 5v14"/></svg>
+        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15L19 12z"/></svg>
+      </button>
+      <div class="ticker-track" aria-hidden="true">
         <span>Front-end development</span><span class="tick">✳</span>
         <span>Android, Kotlin</span><span class="tick">✳</span>
         <span>UX and interaction design</span><span class="tick">✳</span>
@@ -135,12 +163,12 @@
               FastAPI back end.
             </p>
             <p class="work-links">
-              <a href="https://biq-mind.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a>
+              <a class="work-primary" href="https://biq-mind.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a>
               <a href="https://github.com/DevinW2304/biq-frontend" target="_blank" rel="noopener noreferrer">Source</a>
             </p>
           </div>
           <div class="work-media">
-            <img src="img/biqScreen.png" alt="BIQ player dashboard" loading="lazy" decoding="async" />
+            <img src="img/biqScreen.jpg" alt="BIQ home page: the current top-rated player with four rating scores, beside player search" width="1600" height="850" loading="lazy" decoding="async" />
           </div>
         </li>
 
@@ -156,7 +184,7 @@
               front-end integration.
             </p>
             <p class="work-links">
-              <a href="projects/wholefoods-case-study.html">Case study and demo</a>
+              <a class="work-primary" href="projects/wholefoods-case-study.html">Case study and demo</a>
             </p>
           </div>
         </li>
@@ -172,7 +200,7 @@
               for a programming languages course, then kept going.
             </p>
             <p class="work-links">
-              <a href="https://symbol-table-site.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a>
+              <a class="work-primary" href="https://symbol-table-site.vercel.app/" target="_blank" rel="noopener noreferrer">Live site</a>
               <a href="https://github.com/DevinW2304/symbol-table-site" target="_blank" rel="noopener noreferrer">Source</a>
             </p>
           </div>
@@ -189,7 +217,7 @@
               site.
             </p>
             <p class="work-links">
-              <a href="accessibility/index.html">Open the lab</a>
+              <a class="work-primary" href="accessibility/index.html">Open the lab</a>
             </p>
           </div>
         </li>
@@ -204,7 +232,7 @@
               instead of endless list-scrolling. Kotlin and Jetpack Compose.
             </p>
             <p class="work-links">
-              <a href="projects/giftguide.html">Case study</a>
+              <a class="work-primary" href="projects/giftguide.html">Case study</a>
               <a href="https://github.com/DevinW2304/GiftGuide" target="_blank" rel="noopener noreferrer">Source</a>
             </p>
           </div>

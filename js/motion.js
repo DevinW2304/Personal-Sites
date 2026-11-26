@@ -79,6 +79,17 @@
 
     elements.forEach((el) => observer.observe(el));
   })();
+
+  // ---------- Ticker pause control (WCAG 2.2.2) ----------
+  // aria-pressed="true" means paused; CSS pauses the track off that attribute.
+  (function () {
+    const btn = document.querySelector(".ticker-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const paused = btn.getAttribute("aria-pressed") === "true";
+      btn.setAttribute("aria-pressed", String(!paused));
+    });
+  })();
 })();
 
 // ---------- Navbar: mobile toggle (NO persistent highlight) ----------
@@ -97,7 +108,6 @@ function bindNavbar() {
     navbar.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
-    toggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
   }
 
   // Safety: if any other script adds "active", remove it (hover-only design)
@@ -110,10 +120,8 @@ function bindNavbar() {
     clearActiveStates();
     const open = navbar.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(open));
+    // Icon swap (menu ↔ close) is CSS, keyed off aria-expanded
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    toggle.innerHTML = open
-      ? '<i class="fa-solid fa-xmark"></i>'
-      : '<i class="fa-solid fa-bars"></i>';
   });
 
   // Close menu when clicking a link

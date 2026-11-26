@@ -1,24 +1,27 @@
 <nav class="navbar" aria-label="Primary">
   <div class="nav-inner">
-    <a class="brand" href="/index.html">Devin Washington</a>
+    <a class="brand" href="/">Devin Washington</a>
 
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-      <i class="fa-solid fa-bars"></i>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
 
     <div class="nav-links" id="navLinks">
       <ul>
-        <li><a href="/index.html#work">Work</a></li>
-        <li><a href="/index.html#about">About</a></li>
-        <li><a href="/index.html#resume">Resume</a></li>
-        <li><a href="/index.html#freelance">Freelance</a></li>
-        <li><a href="/accessibility/index.html">A11y Lab</a></li>
-        <li><a href="/index.html#contact">Contact</a></li>
+        <li><a href="/#work">Work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#resume">Resume</a></li>
+        <li><a href="/#freelance">Freelance</a></li>
+        <li><a href="/accessibility/index.html">Accessibility</a></li>
+        <li><a href="/#contact">Contact</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
-          <i class="fas fa-moon"></i>
+        <!-- Shows the theme you'd switch TO; label is kept in sync by js/prefs.js -->
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
         </button>
       </div>
     </div>

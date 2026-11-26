@@ -31,7 +31,8 @@
   --text: #E8DFD2;
   --heading: #F5EFE6;
   --card-bg: #221913;
-  --accent: #C9633C;
+  /* #CF6A42 keeps accent text ≥ 4.5:1 on --bg-warm and --card-bg too */
+  --accent: #CF6A42;
   --accent-muted: #B4552F;
   --olive: #7C9070;
   --muted: #A98F7B;
@@ -206,8 +207,66 @@ section a:not(.button):not(.contact-email-raw):hover {
   text-decoration-color: var(--accent);
 }
 
+/* Links inside running text keep a visible underline so they don't rely on
+   color alone (WCAG 1.4.1). Standalone link rows keep the hover underline.
+   Must come after the rule above (the first selector ties its specificity). */
+section :is(.hero-status, .freelance-block) a:not(.button),
+section.case-section :is(p, li) a:not(.button) {
+  text-decoration-color: currentColor;
+  text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+}
+
+/* Links that open a new tab get ↗; the text after the slash is what
+   screen readers announce instead of the arrow. */
+:is(.work-links, .resume-actions, .hero-cta, .contact-links, .case-hero-links, .demo-links) a[target="_blank"]::after {
+  content: '\2197';
+  content: '\2197' / ' (opens in a new tab)';
+  display: inline-block;
+  margin-left: 0.3em;
+  transition: transform 0.2s ease;
+}
+:is(.work-links, .resume-actions, .hero-cta, .contact-links, .case-hero-links, .demo-links) a[target="_blank"]:hover::after {
+  transform: translate(0.12em, -0.12em);
+}
+
 
 /* ── NAVBAR ───────────────────────────────────────────────── */
+/* Reserve the header's height while js/includes.js fetches it, so the page
+   doesn't jump down when it arrives. Heights mirror .navbar + .nav-inner
+   padding below (rem-based, so they track the larger-text setting). */
+[data-include$="header.html"] {
+  box-sizing: border-box;
+  min-height: calc(3.88rem + 1px);
+  border-bottom: 1px solid var(--border-strong);
+}
+@media (max-width: 860px) {
+  [data-include$="header.html"] { min-height: calc(4.98rem + 1px); }
+}
+@media (max-width: 768px) {
+  [data-include$="header.html"] { min-height: calc(5.18rem + 1px); }
+}
+
+/* Inline SVG icons (header): stroke style, sized by the parent */
+.icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-toggle .icon-close,
+.nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+/* Theme button shows the theme you'd switch to */
+#theme-toggle .icon-moon { display: none; }
+[data-theme="light"] #theme-toggle .icon-sun { display: none; }
+[data-theme="light"] #theme-toggle .icon-moon { display: block; }
+
 .navbar {
   position: sticky;
   top: 0;
@@ -261,7 +320,6 @@ section a:not(.button):not(.contact-email-raw):hover {
   padding: .45rem .55rem;
   cursor: pointer;
 }
-.nav-toggle i { font-size: 1rem; }
 
 .nav-links {
   display: flex;
@@ -370,6 +428,7 @@ section a:not(.button):not(.contact-email-raw):hover {
     left: 50%;
     transform: translateX(-50%);
     top: calc(100% + .45rem);
+    box-sizing: border-box; /* keep padding + border inside the width */
     width: min(1180px, calc(100% - 1.6rem));
     display: none;
     flex-direction: column;
