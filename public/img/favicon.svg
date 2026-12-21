@@ -1,4 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#170F09"/>
-  <text x="32" y="43" font-family="Georgia, 'DM Serif Display', serif" font-size="26" fill="#D9845A" text-anchor="middle" font-weight="700">DW</text>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfddf2"/>
+      <stop offset="1" stop-color="#f8e7cc"/>
+    </linearGradient>
+    <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <circle cx="44" cy="20" r="9" fill="#f6c453"/>
+    <path d="M0 38 C10 31 18 33 26 35 S42 28 52 32 S60 34 64 33 V64 H0 Z" fill="#8daad3"/>
+    <path d="M0 46 C8 41 16 42 24 44 S38 39 46 42 S58 44 64 41 V64 H0 Z" fill="#4c6ea6"/>
+    <path d="M0 54 C10 50 20 51 30 53 S48 49 56 51 S62 52 64 51 V64 H0 Z" fill="#1c3460"/>
+  </g>
 </svg>
