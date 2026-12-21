@@ -103,13 +103,24 @@
       <div class="demo-layout">
         <!-- PHONE PREVIEW -->
         <div class="demo-phone">
+          <!-- Click-to-load: the demo is a separate site that runs Microsoft
+               Clarity and sets cookies, so it only loads when asked. -->
           <div class="phone-frame">
-            <iframe
-              src="https://itis-4390.vercel.app/screens/onboarding.html"
-              title="Whole Foods mobile prototype (interactive demo)"
-              loading="lazy">
-            </iframe>
+            <button
+              class="demo-load"
+              type="button"
+              data-demo-src="https://itis-4390.vercel.app/screens/onboarding.html"
+              data-demo-title="Whole Foods mobile prototype (interactive demo)"
+              aria-describedby="demo-note"
+            >
+              <img src="../img/demoScreenPortfolio.PNG" alt="" width="373" height="837" loading="lazy" decoding="async">
+              <span class="demo-load-label">Load the interactive demo</span>
+            </button>
           </div>
+          <p class="demo-note" id="demo-note">
+            Loads from itis-4390.vercel.app, a separate site that uses Microsoft
+            Clarity analytics and sets cookies.
+          </p>
 
           <div class="demo-links">
             <a
@@ -277,22 +288,31 @@
       <div class="visual-grid">
         <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="App screenshots">
           <div class="carousel-track">
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
-              <img src="../img/demoScreen2.PNG" alt="Home and shop layout with category chips and featured items">
+            <figure class="carousel-slide">
+              <picture>
+                <source srcset="../img/demoScreen2.webp" type="image/webp">
+                <img src="../img/demoScreen2.PNG" alt="Home and shop layout with category chips and featured items" width="966" height="1748" loading="lazy" decoding="async">
+              </picture>
               <figcaption>
                 Home and shop layout with featured items, recommendations based on user preferences, and quick access to cart and profile.
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
-              <img src="../img/demoNutritionScreen.PNG" alt="Product detail screen with pricing and nutrition">
+            <figure class="carousel-slide">
+              <picture>
+                <source srcset="../img/demoNutritionScreen.webp" type="image/webp">
+                <img src="../img/demoNutritionScreen.PNG" alt="Product detail screen with pricing and nutrition" width="927" height="1707" loading="lazy" decoding="async">
+              </picture>
               <figcaption>
                 Product detail screen showing price, unit, dietary tags, and basic nutrition information.
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
-              <img src="../img/demoPreferencesScreen.PNG" alt="Preferences screen: display name, default store, and selectable chips for favorite categories and dietary needs">
+            <figure class="carousel-slide">
+              <picture>
+                <source srcset="../img/demoPreferencesScreen.webp" type="image/webp">
+                <img src="../img/demoPreferencesScreen.PNG" alt="Preferences screen: display name, default store, and selectable chips for favorite categories and dietary needs" width="981" height="1742" loading="lazy" decoding="async">
+              </picture>
               <figcaption>
                 Users can edit their preferences to get items relevant to them.
               </figcaption>
@@ -375,12 +395,32 @@ const { data: orders } = await supabase
         our team felt confident demoing as part of my portfolio.
       </p>
     </section>
+
+    <nav class="case-next" aria-label="More work">
+      <a class="case-next-link" href="giftguide.html">
+        <span class="case-next-label">Next project</span>
+        <span class="case-next-title">Gift Guide</span>
+      </a>
+      <a class="case-next-back" href="../index.html#work">Back to all work</a>
+    </nav>
   </main>
 
   <div data-include="../partials/footer.html"></div>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Swap the preview for the live demo only when the visitor asks for it
+      const demoBtn = document.querySelector('.demo-load');
+      if (demoBtn) {
+        demoBtn.addEventListener('click', () => {
+          const iframe = document.createElement('iframe');
+          iframe.src = demoBtn.dataset.demoSrc;
+          iframe.title = demoBtn.dataset.demoTitle;
+          demoBtn.replaceWith(iframe);
+          iframe.focus(); // keep keyboard focus where the button was
+        });
+      }
+
       const carousel = document.querySelector('[data-carousel]');
       if (!carousel) return;
 

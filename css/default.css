@@ -822,9 +822,12 @@ section .availability-badge {
   letter-spacing: 0.01em;
 }
 
+/* Hover inverts to heading-on-background: holds contrast in every theme,
+   including high contrast (accent-muted behind dark text was ~3.7:1 in dark) */
 .button:hover {
-  background-color: var(--accent-muted);
-  border-color: var(--accent-muted);
+  background-color: var(--heading);
+  border-color: var(--heading);
+  color: var(--bg);
 }
 
 .button.button-ghost {
@@ -835,6 +838,7 @@ section .availability-badge {
 .button.button-ghost:hover {
   background: var(--subtle-accent);
   border-color: var(--border-strong);
+  color: var(--heading);
 }
 
 

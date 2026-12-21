@@ -143,6 +143,11 @@ html.a11y-dyslexia-font :is(p, li, label) {
   word-spacing: 0.05em;
 }
 
+/* Buttons set Archivo directly, so they need the switch spelled out */
+html.a11y-dyslexia-font :is(.button, .demo-load-label) {
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
 /* =========================
    Accessibility Lab UI
    ========================= */
