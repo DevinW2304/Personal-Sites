@@ -218,14 +218,14 @@ section.case-section :is(p, li) a:not(.button) {
 
 /* Links that open a new tab get ↗; the text after the slash is what
    screen readers announce instead of the arrow. */
-:is(.work-links, .resume-actions, .hero-cta, .contact-links, .case-hero-links, .demo-links) a[target="_blank"]::after {
+:is(.work-links, .resume-actions, .hero-cta, .contact-links, .case-hero-links, .demo-links, .footer-links) a[target="_blank"]::after {
   content: '\2197';
   content: '\2197' / ' (opens in a new tab)';
   display: inline-block;
   margin-left: 0.3em;
   transition: transform 0.2s ease;
 }
-:is(.work-links, .resume-actions, .hero-cta, .contact-links, .case-hero-links, .demo-links) a[target="_blank"]:hover::after {
+:is(.work-links, .resume-actions, .hero-cta, .contact-links, .case-hero-links, .demo-links, .footer-links) a[target="_blank"]:hover::after {
   transform: translate(0.12em, -0.12em);
 }
 
@@ -240,10 +240,7 @@ section.case-section :is(p, li) a:not(.button) {
   border-bottom: 1px solid var(--border-strong);
 }
 @media (max-width: 860px) {
-  [data-include$="header.html"] { min-height: calc(4.98rem + 1px); }
-}
-@media (max-width: 768px) {
-  [data-include$="header.html"] { min-height: calc(5.18rem + 1px); }
+  [data-include$="header.html"] { min-height: calc(3.65rem + 1px); }
 }
 
 /* Inline SVG icons (header): stroke style, sized by the parent */
@@ -420,8 +417,18 @@ section.case-section :is(p, li) a:not(.button) {
 [data-theme="dark"] .nav-cta:hover { background: var(--accent) !important; color: var(--btn-text) !important; }
 
 @media (max-width: 860px) {
-  .navbar { padding: .55rem .85rem; }
-  .nav-toggle { display: block; }
+  /* Slim sticky bar on phones: 44px tap targets, no extra inner padding */
+  .navbar { padding: .45rem .85rem; }
+  .nav-inner { padding: 0; }
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+  .nav-toggle .icon { width: 20px; height: 20px; }
+  .icon-btn { width: 2.75rem; height: 2.75rem; }
 
   .nav-links {
     position: absolute;
@@ -1389,6 +1396,22 @@ footer a {
 }
 footer a:hover { color: var(--accent); }
 
+.footer-links {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+}
+
+/* Taller hit area without changing the look (WCAG 2.5.8) */
+.footer-links a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  overflow-wrap: anywhere;
+}
+
 
 /* ── FOCUS ────────────────────────────────────────────────── */
 :focus-visible {
@@ -1443,7 +1466,7 @@ body.preload section { opacity: 0; transform: translateY(10px); }
   .hero h1 { font-size: 2.8rem; }
   .hero p  { font-size: 1rem; }
 
-  .navbar { padding: 0.65rem 1rem; }
+  .navbar { padding: .45rem 1rem; }
 
   .project-card-body { padding: 1.15rem 1.1rem 1.3rem; }
 

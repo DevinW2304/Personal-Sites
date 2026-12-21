@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Whole Foods Mobile Experience | Devin Washington</title>
-  <meta name="description" content="Case study for a Whole Foods-style mobile web experience: onboarding, browsing, cart, order tracking, and payment flows. Led a six-person team; JSON data layer plus Supabase Auth and Postgres." />
+  <title>Whole Foods Mobile Experience: Case Study | Devin Washington</title>
+  <meta name="description" content="UX case study: a mobile grocery flow built by a six-person team I led. Onboarding, browsing, cart, and order tracking on a JSON data layer and Supabase." />
   <link rel="canonical" href="https://devinwashington.xyz/projects/wholefoods-case-study.html" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Whole Foods Mobile Experience — Case Study | Devin Washington" />
+  <meta property="og:title" content="Whole Foods Mobile Experience: Case Study | Devin Washington" />
   <meta property="og:description" content="A mobile-first grocery flow built by a six-person team: JSON data layer, Supabase-backed orders, and a demo you can try." />
   <meta property="og:url" content="https://devinwashington.xyz/projects/wholefoods-case-study.html" />
-  <meta property="og:image" content="https://devinwashington.xyz/img/og-image.jpg" />
+  <meta property="og:site_name" content="Devin Washington" />
+  <meta property="og:image" content="https://devinwashington.xyz/img/og-wholefoods.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Devin Washington — developer and designer. Front-end, Android, and UX work with a focus on accessibility." />
+  <meta property="og:image:alt" content="Whole Foods Mobile Experience, a case study by Devin Washington: a mobile grocery flow built by a six-person team." />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
     // Apply saved theme + accessibility settings before first paint.
@@ -37,6 +38,8 @@
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png" />
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1A130E" />
   <link rel="stylesheet" href="../css/default.css" />
   <link rel="stylesheet" href="../css/case-study.css" />
   <link rel="stylesheet" href="../css/a11y.css" />
@@ -272,26 +275,26 @@
       <h2>Visuals and code</h2>
 
       <div class="visual-grid">
-        <div class="carousel" data-carousel>
+        <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="App screenshots">
           <div class="carousel-track">
-            <figure class="carousel-slide">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
               <img src="../img/demoScreen2.PNG" alt="Home and shop layout with category chips and featured items">
               <figcaption>
                 Home and shop layout with featured items, recommendations based on user preferences, and quick access to cart and profile.
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
               <img src="../img/demoNutritionScreen.PNG" alt="Product detail screen with pricing and nutrition">
               <figcaption>
                 Product detail screen showing price, unit, dietary tags, and basic nutrition information.
               </figcaption>
             </figure>
 
-            <figure class="carousel-slide">
-              <img src="../img/demoPreferencesScreen.PNG" alt="User Preferences Editor">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+              <img src="../img/demoPreferencesScreen.PNG" alt="Preferences screen: display name, default store, and selectable chips for favorite categories and dietary needs">
               <figcaption>
-                Users can edit their preferences to get items relevant to them. 
+                Users can edit their preferences to get items relevant to them.
               </figcaption>
             </figure>
           </div>
@@ -304,7 +307,7 @@
           </button>
 
           <div class="carousel-dots">
-            <button class="carousel-dot is-active" type="button" data-carousel-dot="0" aria-label="Go to slide 1"></button>
+            <button class="carousel-dot is-active" type="button" data-carousel-dot="0" aria-label="Go to slide 1" aria-current="true"></button>
             <button class="carousel-dot" type="button" data-carousel-dot="1" aria-label="Go to slide 2"></button>
             <button class="carousel-dot" type="button" data-carousel-dot="2" aria-label="Go to slide 3"></button>
           </div>
@@ -395,7 +398,10 @@ const { data: orders } = await supabase
         track.style.transform = `translateX(${offset}%)`;
 
         dots.forEach((dot, i) => {
-          dot.classList.toggle('is-active', i === currentIndex);
+          const active = i === currentIndex;
+          dot.classList.toggle('is-active', active);
+          if (active) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
         });
       }
 

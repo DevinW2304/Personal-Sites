@@ -21,7 +21,7 @@ main > section + section {
 /* Nav jumps land the section edge just below the sticky header */
 main > section[id] { scroll-margin-top: 4rem; }
 @media (max-width: 860px) {
-  main > section[id] { scroll-margin-top: 5rem; }
+  main > section[id] { scroll-margin-top: 3.75rem; }
 }
 
 .section-title {

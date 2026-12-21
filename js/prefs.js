@@ -10,8 +10,14 @@ function readTheme() {
   }
 }
 
+// Browser toolbar color (mobile) follows the site theme, not the OS theme
+const THEME_COLORS = { dark: '#1A130E', light: '#F2EBE2' };
+
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
+
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute('content', THEME_COLORS[theme] || THEME_COLORS.dark);
 
   // The button names the action it performs; the icon swap is pure CSS
   const toggle = document.getElementById('theme-toggle');
@@ -38,6 +44,11 @@ window.initShared = function initShared() {
       } catch {}
     };
   }
+
+  // Footer copyright year stays current without a yearly edit
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
 
   // Section links (/#work etc.) are never "the current page"
   document.querySelectorAll('.navbar a[href]').forEach((a) => {

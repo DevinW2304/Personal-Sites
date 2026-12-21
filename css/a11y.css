@@ -115,6 +115,22 @@ html.a11y-reduced-motion *::after {
   scroll-behavior: auto !important;
 }
 
+/* The operating system's reduced-motion setting gets the same treatment
+   as the lab toggle, so visitors don't have to opt in twice. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* -------------------------
    Dyslexia-friendly font
    ------------------------- */
