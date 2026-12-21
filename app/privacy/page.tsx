@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: "/privacy/",
     title: "Privacy | Devin Washington",
     description: DESCRIPTION,
-    images: [{ url: "/img/og-image.jpg", width: 1200, height: 630, alt: "Devin Washington, developer and designer" }],
+    images: [{ url: "/img/og-image.jpg", width: 1200, height: 630, alt: "Devin Washington, Software Developer, Data Analyst, UX" }],
   },
 };
 

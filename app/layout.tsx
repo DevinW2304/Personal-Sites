@@ -22,11 +22,11 @@ const display = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--fo
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Devin Washington, Developer and Designer",
+    default: "Devin Washington | Software Developer, Data Analyst, UX",
     template: "%s | Devin Washington",
   },
   description:
-    "Devin Washington, developer and designer in Blacksburg, VA. Front-end, Android, and UX work with a focus on accessibility. Open to full-time and freelance work.",
+    "CS graduate from UNC Charlotte in Blacksburg, VA. Software development, data analysis, and UX in React, Python, and SQL. Open to full-time and freelance work.",
   openGraph: { siteName: "Devin Washington", type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
   icons: {

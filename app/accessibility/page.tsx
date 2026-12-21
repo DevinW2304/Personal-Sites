@@ -24,7 +24,7 @@ export default function AccessibilityLab() {
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Accessibility Lab" }]}
         title="Accessibility Lab"
-        lede="Adjust how this site looks and behaves, or try simulations of how it reads with different kinds of color vision. Whatever you set here stays on for every page."
+        lede="Test the site with different accessibility filters"
       />
       <div className="mx-auto max-w-6xl px-5 pt-6 md:px-8">
         <A11yLabForm />

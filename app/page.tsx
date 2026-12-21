@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { Download, Mail } from "lucide-react";
 import { HeroScene } from "@/components/hero-scene";
 import { ProjectCard } from "@/components/project-card";
@@ -11,10 +12,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     url: "/",
-    title: "Devin Washington, Developer and Designer",
+    title: "Devin Washington | Software Developer, Data Analyst, UX",
     description:
-      "Front-end, Android, and UX work with a focus on accessibility. Open to full-time and freelance work.",
-    images: [{ url: "/img/og-image.jpg", width: 1200, height: 630, alt: "Devin Washington, developer and designer" }],
+      "Software development, data analysis, and UX in React, Python, and SQL. Open to full-time and freelance work.",
+    images: [{ url: "/img/og-image.jpg", width: 1200, height: 630, alt: "Devin Washington, Software Developer, Data Analyst, UX" }],
   },
 };
 
@@ -24,11 +25,12 @@ const personJsonLd = {
   name: "Devin Washington",
   url: `${SITE_URL}/`,
   email: `mailto:${EMAIL}`,
-  jobTitle: "Developer and Designer",
+  jobTitle: "Software Developer",
   address: { "@type": "PostalAddress", addressLocality: "Blacksburg", addressRegion: "VA" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of North Carolina at Charlotte" },
   knowsAbout: [
     "Front-end development",
+    "Data analysis",
     "UX and interaction design",
     "Accessibility",
     "Android development",
@@ -60,6 +62,38 @@ const SKILLS = [
   { term: "Data and cloud", detail: "Supabase (Auth and Postgres), MySQL, Vercel." },
   { term: "Practice", detail: "Git, Figma, Android Studio, UX research, usability testing, WCAG accessibility." },
 ];
+
+/**
+ * Items never break inside; on wider screens a line only breaks at a "|".
+ * The separators are hidden from screen readers, which hear a pause instead.
+ */
+function Tagline({ groups }: { groups: string[][] }) {
+  return groups.map((group, g) => (
+    <Fragment key={g}>
+      {g > 0 && <Sep mark="|" />}
+      <span className="md:whitespace-nowrap">
+        {group.map((item, i) => (
+          <Fragment key={item}>
+            {i > 0 && <Sep mark="·" />}
+            <span className="whitespace-nowrap">{item}</span>
+          </Fragment>
+        ))}
+      </span>
+    </Fragment>
+  ));
+}
+
+function Sep({ mark }: { mark: string }) {
+  return (
+    <>
+      <span className="sr-only">, </span>
+      <span aria-hidden="true" className="text-muted-foreground">
+        {"\u00a0"}
+        {mark}
+      </span>{" "}
+    </>
+  );
+}
 
 function FactList({ items, label }: { items: { term: string; detail: string }[]; label?: string }) {
   return (
@@ -95,14 +129,20 @@ export default function Home() {
       <HeroScene>
         <div className="mx-auto max-w-6xl px-5 pb-6 pt-10 md:px-8 md:pb-12 md:pt-20">
           <div className="max-w-2xl">
-            <h1>Hi, I&rsquo;m Devin.</h1>
-            <p className="mt-5 text-xl leading-relaxed md:text-2xl">
-              I design and build websites and Android apps, and I make sure they work for everyone who uses them.
+            <h1>Devin Washington</h1>
+            <p className="mt-5 text-xl leading-relaxed md:text-[1.375rem]">
+              <Tagline
+                groups={[
+                  ["CS Grad (UNC Charlotte)"],
+                  ["Software Developer", "Data Analyst", "UX"],
+                  ["React", "Python", "SQL"],
+                ]}
+              />
             </p>
             <p className="mt-4 max-w-xl text-muted-foreground">
-              Developer and designer in Blacksburg, Virginia, with a computer science degree from UNC Charlotte
-              (2026) and a concentration in human-computer interaction. Looking for full-time front-end, UX, or
-              full-stack roles, and taking on freelance projects.
+              I live in Blacksburg, Virginia, and graduated in 2026 with a concentration in human-computer
+              interaction. I&rsquo;m looking for full-time roles in software development, data analysis, or UX,
+              and I take on freelance website projects.
               {/* TODO(devin): if true, add "open to remote or hybrid" so recruiters see it without scrolling. */}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">

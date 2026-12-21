@@ -81,7 +81,7 @@ export function HeroScene({ children }: { children: ReactNode }) {
 
       {/* Sun by day, moon by night */}
       <div
-        className="scene-layer absolute right-[5%] top-[76px] z-[15] size-11 cursor-pointer md:right-[12%] md:top-[22%] md:size-28"
+        className="scene-layer absolute right-[5%] top-[76px] z-[15] size-11 cursor-pointer lg:right-[12%] lg:top-[22%] lg:size-28"
         style={layer(0.6)}
         aria-hidden="true"
       >
@@ -100,7 +100,7 @@ export function HeroScene({ children }: { children: ReactNode }) {
 
       {/* Birds (day only) */}
       <svg
-        className="scene-birds scene-layer pointer-events-none absolute right-[24%] top-[18%] hidden h-10 w-24 md:block"
+        className="scene-birds scene-layer pointer-events-none absolute right-[24%] top-[18%] hidden h-10 w-24 lg:block"
         viewBox="0 0 96 40"
         aria-hidden="true"
         style={layer(1.6)}
