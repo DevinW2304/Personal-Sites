@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { AsideTitle, CaseSection, Facts, NextProject, PageHeader } from "@/components/case-study";
+import { WholeFoodsFlow } from "@/components/data-flow";
 import { DemoEmbed } from "@/components/demo-embed";
 import { ScreenshotCarousel, type Shot } from "@/components/screenshot-carousel";
 import { Button } from "@/components/ui/button";
@@ -156,6 +157,13 @@ export default function WholeFoodsCaseStudy() {
           <li>Shared CSS improvements in Sprint 3 (fixing clipping, smoothing scrolling, and tightening the color system so the app felt consistent across screens).</li>
         </ul>
       </CaseSection>
+
+      <section aria-labelledby="how-data-moves" className="mx-auto max-w-6xl px-5 pt-16 md:px-8 md:pt-20">
+        <h2 id="how-data-moves" className="mb-6">
+          How the data moves
+        </h2>
+        <WholeFoodsFlow />
+      </section>
 
       <CaseSection
         title="How it went"

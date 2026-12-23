@@ -4,7 +4,8 @@ import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { getTheme, subscribeTheme, toggleTheme, type Theme } from "@/lib/prefs";
+import { getTheme, subscribeTheme, type Theme } from "@/lib/prefs";
+import { revealTheme } from "@/lib/theme-reveal";
 
 export function useTheme(): Theme | null {
   // null on the server and during hydration; the real value right after.
@@ -18,7 +19,7 @@ export function ThemeToggle() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={label}>
+        <Button variant="ghost" size="icon" onClick={(e) => revealTheme(e.currentTarget)} aria-label={label}>
           {/* Icons follow the data-theme attribute in CSS, so the right one
               shows on first paint, before React knows the theme. */}
           <Moon aria-hidden="true" className="dark:hidden" />

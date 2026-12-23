@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type ReactNode, type CSSProperties } from "react";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { buildRidges, buildStars, buildTrees, SCENE_H, SCENE_W } from "@/lib/ridges";
 import { motionReduced, toggleTheme } from "@/lib/prefs";
+import { revealTheme } from "@/lib/theme-reveal";
 
 const RIDGES = buildRidges();
 const TREES = buildTrees(RIDGES[RIDGES.length - 1].crest);
@@ -13,15 +15,20 @@ const STARS = buildStars();
  * Light theme is daytime, dark theme is night (colors come from CSS
  * variables, so switching themes never re-renders the scene).
  *
- * Small surprises: the ridges shift with the pointer, and clicking the
- * sun or moon sets it and switches the theme. Both are mouse extras; the
- * header's theme button does the same job for everyone, and all motion
- * stops when reduced motion is on.
+ * Small surprises: the ridges shift with the pointer, the far ones lag
+ * behind on scroll while the sun sinks, and clicking the sun or moon sets
+ * it and switches the theme. The header's theme button does the same job
+ * for everyone, and all motion stops when reduced motion is on.
  */
 export function HeroScene({ children }: { children: ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null);
   const celestialRef = useRef<SVGSVGElement>(null);
   const frame = useRef<number | null>(null);
+
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    sectionRef.current?.style.setProperty("--scroll", motionReduced() ? "0" : p.toFixed(4));
+  });
 
   const onPointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse" || motionReduced()) return;
@@ -49,17 +56,17 @@ export function HeroScene({ children }: { children: ReactNode }) {
       toggleTheme();
       return;
     }
+    if (body.classList.contains("is-setting")) return;
     body.classList.add("is-setting");
-    window.setTimeout(() => {
-      toggleTheme();
-      body.classList.remove("is-setting");
-    }, 600);
+    window.setTimeout(() => revealTheme(body, () => body.classList.remove("is-setting")), 600);
   }, []);
 
   useEffect(() => () => {
     if (frame.current) cancelAnimationFrame(frame.current);
   }, []);
 
+  // Pointer movement uses `transform` (eased in CSS); scroll uses `translate`,
+  // which has no transition, so it stays locked to the scrollbar.
   const layer = (depth: number): CSSProperties => ({
     transform: `translate3d(calc(var(--px, 0) * ${depth} * -7px), calc(var(--py, 0) * ${depth} * -2px), 0)`,
   });
@@ -81,7 +88,7 @@ export function HeroScene({ children }: { children: ReactNode }) {
 
       {/* Sun by day, moon by night */}
       <div
-        className="scene-layer absolute right-[5%] top-[76px] z-[15] size-11 cursor-pointer lg:right-[12%] lg:top-[22%] lg:size-28"
+        className="scene-layer scene-sink absolute right-[5%] top-[76px] z-[15] size-11 cursor-pointer lg:right-[12%] lg:top-[22%] lg:size-28"
         style={layer(0.6)}
         aria-hidden="true"
       >
@@ -114,7 +121,7 @@ export function HeroScene({ children }: { children: ReactNode }) {
 
       <div className="relative z-10">{children}</div>
 
-      <div className="relative -mb-px -mt-10 md:-mt-28">
+      <div className="pointer-events-none relative z-20 -mb-px -mt-10 md:-mt-28">
         <svg
           viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}
           preserveAspectRatio="xMidYMax slice"
@@ -128,7 +135,10 @@ export function HeroScene({ children }: { children: ReactNode }) {
             </linearGradient>
           </defs>
           {RIDGES.map((r, i) => (
-            <g key={i} className="scene-layer" style={layer(r.depth * 1.4)}>
+            <g key={i} className="scene-layer" style={{
+                ...layer(r.depth * 1.4),
+                translate: `0 calc(var(--scroll, 0) * ${(RIDGES.length - 1 - i) * 26}px)`,
+              }}>
               <path d={r.d} style={{ fill: `var(--ridge-${i + 1})` }} />
               {r.mist > 0 && <path d={r.d} fill="url(#mist)" opacity={r.mist} />}
               {i === RIDGES.length - 1 && <path d={TREES} style={{ fill: `var(--ridge-${i + 1})` }} />}

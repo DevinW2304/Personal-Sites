@@ -78,6 +78,7 @@
   --stars: 0;
   --birds: 1;
   --bird: #2f4e86;
+  --beam: #2f5db8;
 }
 
 /* ── Night (dark theme) ────────────────────────────────────── */
@@ -118,6 +119,7 @@
   --stars: 1;
   --birds: 0;
   --bird: transparent;
+  --beam: #f6c453;
   color-scheme: dark;
 }
 
@@ -175,6 +177,11 @@
   background: linear-gradient(to bottom, var(--sky-top), var(--sky-mid) 55%, var(--sky-low));
 }
 .scene-layer { transition: transform 0.3s ease-out; will-change: transform; }
+/* The sun sinks behind the ridges on scroll. Wide screens only: on narrow
+   ones it would pass over the intro text. */
+@media (min-width: 1024px) {
+  .scene-sink { translate: 0 calc(var(--scroll, 0) * 900px); }
+}
 .scene-stars {
   opacity: var(--stars);
   transition: opacity 0.6s ease;
@@ -184,6 +191,14 @@
 .scene-birds { opacity: var(--birds); transition: opacity 0.6s ease; }
 .scene-celestial { cursor: pointer; transition: transform 0.6s cubic-bezier(0.6, 0, 0.4, 1); }
 .scene-celestial.is-setting { transform: translateY(180px); }
+
+/* Theme switch: lib/theme-reveal.ts clips the new theme in as a circle, so
+   turn off the browser's default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
 /* Project objects wiggle when their card is hovered */
 @keyframes wiggle {

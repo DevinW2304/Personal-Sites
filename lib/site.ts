@@ -44,14 +44,15 @@ export type Project = {
   };
   primary: ProjectLink;
   secondary?: ProjectLink;
+  /** A page on this site that explains how the project works. */
+  details?: ProjectLink;
 };
 
 export const PROJECTS: Project[] = [
   {
     slug: "biq",
     title: "BIQ",
-    // TODO(devin): add your role (e.g. "Solo") to the kind line.
-    kind: "Basketball analytics, web",
+    kind: "Personal project, basketball analytics",
     description:
       "A site that scores NBA players with a rating model I built, then lays the results out in dashboards, leaderboards, and side-by-side comparisons. The hard part was making a lot of numbers readable. Next.js front end, FastAPI back end.",
     tags: ["Next.js", "TypeScript", "FastAPI"],
@@ -65,6 +66,7 @@ export const PROJECTS: Project[] = [
     },
     primary: { label: "Live site", href: "https://biq-mind.vercel.app/", external: true },
     secondary: { label: "Source", href: "https://github.com/DevinW2304/biq-frontend", external: true },
+    details: { label: "How it works", href: "/projects/biq/" },
   },
   {
     slug: "wholefoods",

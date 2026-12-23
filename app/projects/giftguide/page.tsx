@@ -154,7 +154,7 @@ export default function GiftGuideCaseStudy() {
         </ul>
       </CaseSection>
 
-      <NextProject href="/projects/wholefoods-case-study/" title="Whole Foods Mobile Experience" />
+      <NextProject href="/projects/biq/" title="BIQ" />
     </article>
   );
 }

@@ -100,6 +100,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
         </ul>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-auto md:pt-6">
           <PrimaryLink link={project.primary} />
+          {project.details && <SecondaryLink link={project.details} />}
           {project.secondary && <SecondaryLink link={project.secondary} />}
         </div>
       </div>
